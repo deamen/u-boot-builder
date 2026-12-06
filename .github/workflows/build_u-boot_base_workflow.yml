@@ -9,7 +9,8 @@ on:
         
 jobs:
   build-uboot-bin:
-    runs-on: ubuntu-latest
+    # All containers are arm64, build natively instead of qemu.
+    runs-on: ubuntu-24.04-arm
 
     steps:
       - uses: actions/checkout@v4.2.2
@@ -17,7 +18,7 @@ jobs:
       - name: Install buildah
         run: |
           sudo apt-get update
-          sudo apt-get install -y buildah qemu-user-static
+          sudo apt-get install -y buildah
 
       - name: Build the u-boot bin
         run: ${{ inputs.tgt }}/build_u-boot_${{ inputs.tgt }}.sh
